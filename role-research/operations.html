@@ -1,0 +1,277 @@
+<title>Grok Bot for Operations</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one reading column, a pain-to-fix ledger, tables in scroll boxes, chips for status */
+:root{
+  --bg:#f6f7f8; --surface:#ffffff; --fg:#17212b; --muted:#566370; --line:#dde2e7;
+  --accent:#0f6e6a; --accent-soft:#e2f1ef; --warn:#9a5b00; --warn-soft:#fbefd9; --gap:#8a2d3b; --gap-soft:#f7e3e6;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11171c; --surface:#182129; --fg:#e6ecf1; --muted:#9aa8b4; --line:#2a3640;
+  --accent:#4fc2b9; --accent-soft:#163633; --warn:#e8b05a; --warn-soft:#3a2c14; --gap:#ee8d9b; --gap-soft:#3b1d23; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11171c; --surface:#182129; --fg:#e6ecf1; --muted:#9aa8b4; --line:#2a3640;
+  --accent:#4fc2b9; --accent-soft:#163633; --warn:#e8b05a; --warn-soft:#3a2c14; --gap:#ee8d9b; --gap-soft:#3b1d23; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15.5px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 72px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:2.1rem;letter-spacing:-.01em}
+h2{font-size:1.45rem;margin-top:52px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:1.08rem;margin-top:26px}
+p,li{max-width:68ch}
+.lede{color:var(--muted);font-size:1.05rem;margin-top:10px}
+.eyebrow{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.summary{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-top:26px}
+.summary ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.stat b{font-family:var(--display);font-size:1.55rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat span{font-size:.88rem}
+.stat small{color:var(--muted);font-size:.75rem}
+.pain{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:16px}
+.pain h3{margin:0 0 6px}
+.pain .why{color:var(--muted);font-size:.93rem;margin:0}
+.pain dl{display:grid;grid-template-columns:120px 1fr;gap:8px 14px;margin:14px 0 0}
+.pain dt{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:2px}
+.pain dd{margin:0;min-width:0}
+.say{display:block;background:var(--accent-soft);border-radius:6px;padding:8px 12px;font-size:.93rem}
+@media (max-width:560px){.pain dl{grid-template-columns:1fr}.pain dt{padding-top:6px}}
+.tbl{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.9rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+.chip{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.c-yes{background:var(--accent-soft);color:var(--accent)}
+.c-maybe{background:var(--warn-soft);color:var(--warn)}
+.c-gap{background:var(--gap-soft);color:var(--gap)}
+.note{background:var(--warn-soft);border-radius:8px;padding:12px 16px;margin-top:16px;font-size:.93rem}
+ol.qs{padding-left:22px;display:grid;gap:8px}
+ol.qs li span{color:var(--muted);font-size:.88rem;display:block}
+.src{font-size:.85rem;color:var(--muted)}
+.src li{margin-bottom:4px}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+
+<div class="wrap">
+<div class="eyebrow">WeGrowPeople · Grok Bot training research · Operations</div>
+<h1>Grok Bot for Operations</h1>
+<p class="lede">What wastes an operations person's day, how Grok Bot can take that work off them, which bots to pick or build, and what the training's Grok should ask them. Researched 25 November 2026.</p>
+
+<div class="summary">
+<strong>The short version</strong>
+<ul>
+<li>Operations people lose hours every week re-typing the same information between WhatsApp, email, Excel and their systems, chasing suppliers, and building reports by hand. That is the pain to sell against.</li>
+<li>Grok Bot fits this work well because it can connect to Gmail, Outlook, Google Sheets, Google Calendar, WhatsApp Business, Zoho and QuickBooks, and it can run jobs on a schedule while the laptop is closed.</li>
+<li>The marketplace has only 4 operations bots, all built for US offices. None handles stock or supplier chasing. So the training's real value is helping attendees build their own small bots, one job each.</li>
+<li>The biggest risk: Grok Bot lets most actions go ahead on their own by default. Every attendee should set an "ask me first" rule before any bot messages a supplier or customer.</li>
+</ul>
+</div>
+
+<h2>1. The problems operations people face</h2>
+<p>These are the numbers to use in marketing. Most come from companies that sell software, so present them as "surveys show" rather than hard fact.</p>
+
+<div class="stats">
+<div class="stat"><b>81%</b><span>of Malaysian workers feel overwhelmed by how many work apps they use</span><small>Lark, 6 ASEAN markets, 5,000+ staff, 2026 (Malaysia figures)</small></div>
+<div class="stat"><b>51%</b><span>of Malaysian workers lose 3+ hours a week to messy tools and back-and-forth</span><small>Lark, 2026 (Malaysia figures)</small></div>
+<div class="stat"><b>85%</b><span>of Malaysian workers want AI to take over their routine tasks</span><small>Lark, 2026 (Malaysia figures)</small></div>
+<div class="stat"><b>5+</b><span>WhatsApp groups for work, on top of 3+ software tools a day, for the typical Malaysian SME worker</span><small>Kintone, 252 Malaysian SME staff, Jan 2026</small></div>
+<div class="stat"><b>9+ hrs</b><span>a week spent copying data from emails, PDFs and spreadsheets into systems</span><small>Parseur, 500 US staff, 2025</small></div>
+<div class="stat"><b>50%</b><span>say manual data entry causes costly mistakes, delays or lost chances</span><small>Parseur, 2025</small></div>
+<div class="stat"><b>19 days</b><span>a year lost by a small business to moving information between tools by hand</span><small>Sage, 1,500 UK SMEs, Sep 2026</small></div>
+<div class="stat"><b>49%</b><span>say admin often stops them leaving work on time</span><small>Automation Anywhere, 10,500 office workers, 11 countries, 2019</small></div>
+</div>
+
+<p style="margin-top:18px">Malaysian research adds two points without numbers. Khazanah Research Institute (May 2026) found small firms have digitised the customer-facing side but their back office is still manual, with weak record-keeping and little written process. And e-invoicing is still rolling out: the fourth phase started in January 2026, and the government gave firms with RM1 million to RM5 million in sales one more year before it becomes mandatory.</p>
+
+<h3>The marketing message in plain words</h3>
+<ul>
+<li><strong>Admin:</strong> "Stop copying the same order from WhatsApp to Excel to the system."</li>
+<li><strong>Time:</strong> "Get your morning report written before you arrive."</li>
+<li><strong>Accuracy:</strong> "Let a bot check the numbers twice, so the boss does not catch the mistake."</li>
+<li><strong>Nothing slips:</strong> "No more forgotten supplier follow-ups or missed renewals."</li>
+<li><strong>Go home on time:</strong> "Hand the 5 pm chasing to a bot that works while your laptop is closed."</li>
+</ul>
+
+<h2>2. Each problem, and what Grok Bot does about it</h2>
+<p>Each card has a line the attendee can say to Grok in class. Grok's own advice is to do the task once, make it reliable, save it as a skill, and only then put it on a schedule.</p>
+
+<div class="pain">
+<h3>Re-typing orders and data</h3>
+<p class="why">Orders, delivery notes and requests arrive by WhatsApp, email and PDF, and someone types them into Excel or the system.</p>
+<dl>
+<dt>Grok Bot does</dt><dd>Reads the emails or files, pulls out the details (customer, item, quantity, date) and adds a row to a Google Sheet, flagging anything it is unsure about.</dd>
+<dt>Connect</dt><dd>Gmail or Outlook, Google Sheets</dd>
+<dt>Say</dt><dd><span class="say">"Every morning at 8, read new order emails, add each order to my Orders sheet, and list anything with missing details for me to check."</span></dd>
+</dl>
+</div>
+
+<div class="pain">
+<h3>Chasing suppliers and deliveries</h3>
+<p class="why">Purchase orders go out, then someone has to remember who has not confirmed, who is late and who sent the wrong item.</p>
+<dl>
+<dt>Grok Bot does</dt><dd>Keeps a list of open orders, checks replies each day, and drafts polite follow-up emails for anyone overdue. You approve before anything is sent.</dd>
+<dt>Connect</dt><dd>Gmail or Outlook, Google Sheets (open orders list)</dd>
+<dt>Say</dt><dd><span class="say">"Each weekday at 10, check my Open POs sheet. For any supplier more than 2 days late with no reply, draft a follow-up and show me before sending."</span></dd>
+</dl>
+</div>
+
+<div class="pain">
+<h3>Daily and weekly reports by hand</h3>
+<p class="why">Numbers come from three places and the report takes an hour every morning or Friday afternoon.</p>
+<dl>
+<dt>Grok Bot does</dt><dd>Pulls the figures from the sheets, writes a short summary of what changed and what needs attention, and sends it to you (or drafts it for the boss).</dd>
+<dt>Connect</dt><dd>Google Sheets or Drive, Gmail, Zoho Books or QuickBooks if used</dd>
+<dt>Say</dt><dd><span class="say">"Every Friday at 4, compare this week's sales and stock sheets with last week, and write me a one-page report in the same format as the file I am uploading."</span></dd>
+</dl>
+</div>
+
+<div class="pain">
+<h3>Running low on stock</h3>
+<p class="why">Stock is checked by eye or by a spreadsheet nobody updates, so items run out.</p>
+<dl>
+<dt>Grok Bot does</dt><dd>Checks the stock sheet on a schedule, lists items below the reorder level, and drafts the reorder for approval.</dd>
+<dt>Connect</dt><dd>Google Sheets</dd>
+<dt>Say</dt><dd><span class="say">"Every Monday, check the Stock sheet. List anything below its minimum and draft a reorder email to the usual supplier. Do not send."</span></dd>
+</dl>
+</div>
+
+<div class="pain">
+<h3>Scheduling, rosters and bookings</h3>
+<p class="why">Shift rosters, meeting rooms, site visits and deliveries all clash, and changes come in by text.</p>
+<dl>
+<dt>Grok Bot does</dt><dd>Checks the calendar against the roster sheet, spots clashes and gaps, and suggests fixes.</dd>
+<dt>Connect</dt><dd>Google Calendar or Outlook Calendar, Google Sheets</dd>
+<dt>Say</dt><dd><span class="say">"Compare next week's roster sheet with the team calendar. Tell me who is double-booked, who is on leave, and which shifts have no one."</span></dd>
+</dl>
+</div>
+
+<div class="pain">
+<h3>Know-how stuck in people's heads</h3>
+<p class="why">Only one person knows how to do month-end, a customs form or the new-joiner setup. When they are on leave, work stops.</p>
+<dl>
+<dt>Grok Bot does</dt><dd>Turns a voice note, messy notes or a walkthrough into a clear step-by-step SOP, and keeps it in Google Docs. Grok's "teach a task" feature can also watch you do a browser task once and learn it.</dd>
+<dt>Connect</dt><dd>Google Docs or Drive</dd>
+<dt>Say</dt><dd><span class="say">"Here are my notes on how we process a customer return. Write a numbered SOP a new staff member could follow, and list anything unclear."</span></dd>
+</dl>
+</div>
+
+<div class="pain">
+<h3>Customer service admin</h3>
+<p class="why">The same questions about delivery dates, invoices and complaints come in all day and need logging.</p>
+<dl>
+<dt>Grok Bot does</dt><dd>Sorts incoming messages, drafts replies to common questions, and logs complaints in a sheet so nothing is lost.</dd>
+<dt>Connect</dt><dd>Gmail or Outlook, WhatsApp Business, Zoho Desk, Google Sheets</dd>
+<dt>Say</dt><dd><span class="say">"Read today's customer emails. Draft replies to the simple ones, and add every complaint to my Complaints sheet with the date and customer."</span></dd>
+</dl>
+</div>
+
+<div class="pain">
+<h3>Deadlines and renewals</h3>
+<p class="why">Licence renewals, permits, insurance, e-invoicing steps and service contracts expire without warning.</p>
+<dl>
+<dt>Grok Bot does</dt><dd>Keeps a list of dates and reminds you 30, 14 and 3 days before each one, with what needs doing.</dd>
+<dt>Connect</dt><dd>Google Sheets, Google Calendar</dd>
+<dt>Say</dt><dd><span class="say">"Here is my list of licences and contracts with expiry dates. Every Monday, tell me what expires in the next 30 days and what I need to prepare."</span></dd>
+</dl>
+</div>
+
+<div class="pain">
+<h3>Too many apps to check</h3>
+<p class="why">Email, five WhatsApp groups, Excel, the system: nobody has one view of what needs doing today.</p>
+<dl>
+<dt>Grok Bot does</dt><dd>Sends one morning briefing: today's calendar, overdue items, new urgent emails, and the three things to do first.</dd>
+<dt>Connect</dt><dd>Gmail or Outlook, Google Calendar, Google Sheets</dd>
+<dt>Say</dt><dd><span class="say">"Every weekday at 7.30, send me a short briefing: today's meetings, overdue tasks from my tracker, and any urgent emails."</span></dd>
+</dl>
+</div>
+
+<h2>3. Which bots to recommend</h2>
+
+<h3>From the marketplace</h3>
+<p>The marketplace has 4 operations bots. A few from other sections also help operations staff. All are approval-first, meaning they draft and wait for a yes.</p>
+<div class="tbl"><table>
+<tr><th>Bot</th><th>What it does</th><th>For ops?</th><th>Notes</th></tr>
+<tr><td><strong>Office Ops Desk</strong></td><td>Tracks shipments, facilities issues and team birthdays, writes digests</td><td><span class="chip c-yes">Strong fit</span></td><td>Works from a pasted list or a spreadsheet. Best starter bot for ops.</td></tr>
+<tr><td><strong>Executive Assistant</strong></td><td>Rooms, prep, calendar and spreadsheet checks, birthday calendar</td><td><span class="chip c-yes">Strong fit</span></td><td>Good for admin and office managers. Leans on Slack, which many Malaysian SMEs do not use.</td></tr>
+<tr><td><strong>GTM Loop Closer</strong></td><td>Finds promises and follow-ups left in email, meetings and task tools, prepares the reply</td><td><span class="chip c-yes">Good fit</span></td><td>Listed under Sales, but works well for supplier and customer follow-ups.</td></tr>
+<tr><td><strong>Meeting Recap Deck</strong></td><td>Turns meeting notes into a recap deck</td><td><span class="chip c-maybe">Sometimes</span></td><td>Useful for weekly ops meetings.</td></tr>
+<tr><td><strong>Event Request Desk</strong></td><td>Scores event and sponsorship requests, drafts yes or no</td><td><span class="chip c-maybe">Sometimes</span></td><td>Only for teams that handle many such requests.</td></tr>
+<tr><td><strong>Haggle Bot</strong></td><td>Finds wasted software spend and drafts counter-offers</td><td><span class="chip c-maybe">Sometimes</span></td><td>Built around Ramp, a US tool. Use the idea, not the bot.</td></tr>
+<tr><td><strong>Cooper</strong></td><td>Daily briefing</td><td><span class="chip c-yes">Good fit</span></td><td>Covers the "too many apps" problem.</td></tr>
+<tr><td><strong>dr eggbot</strong></td><td>Asks questions, then sets up bots for you, one job each</td><td><span class="chip c-yes">Use in class</span></td><td>The quick way to build the custom bots below.</td></tr>
+<tr><td><strong>Alfred</strong></td><td>Reviews your whole bot setup and keeps it small</td><td><span class="chip c-maybe">Later</span></td><td>For attendees who end up with several bots.</td></tr>
+<tr><td>Stock, supplier chasing, order entry</td><td>No bot exists</td><td><span class="chip c-gap">Gap</span></td><td>This is where the training adds value: attendees build these.</td></tr>
+</table></div>
+
+<h3>Custom bots to build in class (one job each)</h3>
+<div class="tbl"><table>
+<tr><th>Bot name</th><th>Its one job</th><th>Runs</th><th>Build order</th></tr>
+<tr><td><strong>Morning Briefing</strong></td><td>One summary of today's meetings, overdue tasks and urgent emails</td><td>Every weekday morning</td><td>1st: quickest win, shows value on day one</td></tr>
+<tr><td><strong>Order Taker</strong></td><td>Turns order emails and files into rows in a sheet</td><td>Every morning, or when an order email arrives</td><td>2nd</td></tr>
+<tr><td><strong>Supplier Chaser</strong></td><td>Tracks open orders and drafts follow-ups for late suppliers</td><td>Every weekday</td><td>3rd</td></tr>
+<tr><td><strong>Stock Watch</strong></td><td>Lists items below minimum and drafts reorders</td><td>Weekly</td><td>If they hold stock</td></tr>
+<tr><td><strong>Report Writer</strong></td><td>Builds the weekly report in the company's format</td><td>Every Friday</td><td>If they send reports</td></tr>
+<tr><td><strong>SOP Writer</strong></td><td>Turns notes and walkthroughs into step-by-step guides</td><td>When asked</td><td>For supervisors and team leads</td></tr>
+<tr><td><strong>Customer Desk</strong></td><td>Drafts replies to common questions and logs complaints</td><td>Every few hours</td><td>If they handle customers</td></tr>
+<tr><td><strong>Deadline Keeper</strong></td><td>Reminds before licences, permits and contracts expire</td><td>Weekly</td><td>For admin and compliance</td></tr>
+</table></div>
+
+<h2>4. Guardrails to teach</h2>
+<ul>
+<li><strong>Grok Bot does not ask first by default.</strong> Most actions go ahead on their own. Have every attendee add rules in Settings under "Custom rules", such as "Ask first before sending any email or WhatsApp message" and "Ask first before changing any shared spreadsheet".</li>
+<li><strong>Draft, never send, for the first two weeks.</strong> Every bot that talks to a supplier or customer should only draft until the attendee trusts it.</li>
+<li><strong>Work on a copy.</strong> Point bots at a copy of the master stock or order sheet until the results are checked.</li>
+<li><strong>"Test" does real work.</strong> Pressing Test on a scheduled job really runs it, so emails can really go out.</li>
+<li><strong>Bots share one computer.</strong> Files and browser sign-ins are not kept separate between a person's bots. Keep passwords in Vault, and do not leave customer lists or payroll files lying around.</li>
+<li><strong>Personal data law.</strong> Customer and staff details fall under Malaysia's PDPA. Only connect what the job needs, and check company policy before connecting a work mailbox.</li>
+<li><strong>Check the numbers.</strong> Bots can misread a figure. Anything that goes to the boss, a customer or the tax office should be checked by a person.</li>
+<li><strong>Usage runs out.</strong> Each scheduled run uses the weekly allowance. Start with daily or weekly jobs, not every few minutes.</li>
+<li><strong>Access can change.</strong> Grok was briefly blocked in Malaysia in January 2026. Keep each bot's instructions saved somewhere else so work can carry on.</li>
+</ul>
+
+<div class="note"><strong>Test before the class:</strong> Grok Bot connects to <em>WhatsApp Business</em>, but most Malaysian ops teams run on ordinary WhatsApp groups. We need to try on a real account whether a bot can read those groups. If not, the workaround is to forward or export messages to email. Telegram did not appear in Grok Bot's connector list.</div>
+
+<h2>5. What the training's Grok should ask an operations attendee</h2>
+<p>Ask these one at a time, in plain words. After question 6, Grok should suggest the first bot to build, and after question 9 a full plan of up to three bots.</p>
+<ol class="qs">
+<li>What is your job, and what does your company do?<span>Tells Grok the industry: factory, retail, logistics, services, F&amp;B.</span></li>
+<li>How many people are in your team, and who do you report to?<span>Decides whether they need a personal bot or a team setup.</span></li>
+<li>Which tools do you use every day? Gmail or Outlook, Excel or Google Sheets, WhatsApp, an accounting system?<span>Decides what to connect. If they only use Excel files on their laptop, start with uploads.</span></li>
+<li>What three tasks eat most of your week, and roughly how many hours each?<span>The biggest one becomes the first bot. The hours give them a "time saved" number to show the boss.</span></li>
+<li>Which of those tasks happen every day or every week in the same way?<span>Repeating tasks become scheduled jobs. One-off tasks stay as chats.</span></li>
+<li>Where do mistakes usually happen, and who catches them?<span>Points to data entry, stock counts or reports, and to where a check step is needed.</span></li>
+<li>Who do you chase most: suppliers, customers, colleagues or your boss?<span>Leads to Supplier Chaser, Customer Desk or a follow-up bot.</span></li>
+<li>What reports do you send, to whom, and how often?<span>Leads to Report Writer or Morning Briefing.</span></li>
+<li>What must your boss approve before it goes out, and what data is private?<span>Sets the "ask me first" rules and what not to connect.</span></li>
+</ol>
+
+<h3>Simple matching rules for Grok</h3>
+<div class="tbl"><table>
+<tr><th>If the attendee says</th><th>Suggest first</th></tr>
+<tr><td>"I copy orders from WhatsApp or email into Excel"</td><td>Order Taker</td></tr>
+<tr><td>"I'm always chasing suppliers or deliveries"</td><td>Supplier Chaser, or GTM Loop Closer from the marketplace</td></tr>
+<tr><td>"My morning or weekly report takes ages"</td><td>Report Writer</td></tr>
+<tr><td>"We run out of stock"</td><td>Stock Watch</td></tr>
+<tr><td>"I'm drowning in messages and apps"</td><td>Morning Briefing, or Cooper</td></tr>
+<tr><td>"Only I know how to do this"</td><td>SOP Writer</td></tr>
+<tr><td>"I handle office admin, shipments and facilities"</td><td>Office Ops Desk from the marketplace</td></tr>
+<tr><td>"Things expire and we forget"</td><td>Deadline Keeper</td></tr>
+</table></div>
+
+<h2>Sources</h2>
+<ul class="src">
+<li><a href="https://x.ai/bot/marketplace" target="_blank" rel="noopener">Grok Bot marketplace</a> and <a href="https://x.ai/bot/marketplace/operations" target="_blank" rel="noopener">Operations section</a>, read 25 Nov 2026</li>
+<li><a href="https://docs.x.ai/grok-bot/bots.md" target="_blank" rel="noopener">Grok Bot docs: Use Grok Bot</a>, plus the docs pages on skills and routines, and security; <a href="https://x.ai/bot/guides/getting-started" target="_blank" rel="noopener">Getting started guide</a></li>
+<li><a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/07/27/the-paradox-of-progress-research-on-six-asean-markets-finds-that-as-ai-adoption-accelerates-there-are-risks-of-workforce-fatigue" target="_blank" rel="noopener">The Star, Lark "Paradox of Progress" Malaysia figures, Jul 2026</a> and <a href="https://technode.global/2026/07/02/73-of-southeast-asian-employees-say-leadership-is-disconnected-from-actual-digital-needs-lark/" target="_blank" rel="noopener">TechNode, regional figures</a></li>
+<li><a href="https://www.theborneopost.com/2026/01/04/survey-fragmented-tools-drag-smes-down/" target="_blank" rel="noopener">Borneo Post, Kintone survey of Malaysian SMEs, Jan 2026</a></li>
+<li><a href="https://www.krinstitute.org/press-release/from-survival-to-scale-digitalisation-among-malaysias-micro-and-small-enterprises-remains-broad-but-shallow" target="_blank" rel="noopener">Khazanah Research Institute and MDEC, May 2026</a></li>
+<li><a href="https://parseur.com/blog/manual-data-entry-report?cid=482" target="_blank" rel="noopener">Parseur manual data entry report, 2025</a></li>
+<li><a href="https://www.sage.com/en-gb/company/digital-newsroom/2026/09/the-31bn-tech-tangle-smes-lose-19-working-days-a-year-making-digital-tools-work-together/" target="_blank" rel="noopener">Sage, UK SMEs, Sep 2026</a></li>
+<li><a href="https://www.automationanywhere.com/uk/company/press-room/global-research-reveals-world-s-most-hated-office-tasks" target="_blank" rel="noopener">Automation Anywhere and OnePoll, 2020</a></li>
+<li><a href="https://www.thestar.com.my/business/business-news/2026/01/02/country-enters-fourth-phase-of-e-invoicing-to-strengthen-tax-system" target="_blank" rel="noopener">The Star, e-invoicing fourth phase, Jan 2026</a> and <a href="https://www.malaymail.com/amp/news/malaysia/2026/01/05/anwar-govt-postpones-mandatory-einvoicing-for-smes-with-rm1m-rm5m-sales-by-one-year/204364" target="_blank" rel="noopener">Malay Mail, one-year delay for RM1m to RM5m firms</a></li>
+</ul>
+</div>

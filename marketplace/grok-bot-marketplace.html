@@ -1,0 +1,262 @@
+<title>Grok Bot Marketplace Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: field-guide. Role picker on top, then a filterable shelf of bot "labels". */
+:root{
+  --bg:#f5f7f6; --surface:#ffffff; --fg:#17201d; --muted:#5b6964; --line:#d9e1de;
+  --accent:#0f7a5c; --accent-soft:#e1f2ec; --warn:#a15c00; --warn-soft:#fbeed9; --hard:#a3313a; --hard-soft:#f8e3e5;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Figtree", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1513; --surface:#18211e; --fg:#e7eeeb; --muted:#9aaba5; --line:#2a3632;
+  --accent:#4fd1a5; --accent-soft:#163329; --warn:#f0b35a; --warn-soft:#3a2b14; --hard:#f08a92; --hard-soft:#3b1d21; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1513; --surface:#18211e; --fg:#e7eeeb; --muted:#9aaba5; --line:#2a3632;
+  --accent:#4fd1a5; --accent-soft:#163329; --warn:#f0b35a; --warn-soft:#3a2b14; --hard:#f08a92; --hard-soft:#3b1d21; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(28px,5vw,44px);font-weight:800}
+h2{font-size:24px;font-weight:800}
+h3{font-size:17px;font-weight:600}
+p{margin:0;max-width:68ch}
+a{color:var(--accent)}
+.lede{color:var(--muted);font-size:17px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+header{display:flex;flex-direction:column;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:13px}
+.fact b{font-variant-numeric:tabular-nums}
+section{display:flex;flex-direction:column;gap:16px}
+.effort-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.ek{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.e1{background:var(--accent-soft);color:var(--accent)}
+.e2{background:var(--warn-soft);color:var(--warn)}
+.e3{background:var(--hard-soft);color:var(--hard)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 14px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.tabs button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.guide{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.guide .pain{color:var(--muted)}
+.steps{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;border-top:1px solid var(--line);padding-top:10px}
+.steps .when{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.steps .bot{font-weight:600}
+.gap{background:var(--warn-soft);border-radius:8px;padding:12px 14px;font-size:14px}
+.gap b{color:var(--warn)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools input{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);min-width:0;flex:1 1 220px;max-width:340px}
+.count{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.card .by{font-size:12px;color:var(--muted)}
+.card .needs{font-size:13px;color:var(--muted)}
+.card .roles{display:flex;flex-wrap:wrap;gap:4px}
+.role{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--muted)}
+.card a{font-size:13px;margin-top:auto}
+.other{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.note{border-left:3px solid var(--accent);padding:4px 0 4px 12px;display:flex;flex-direction:column;gap:4px}
+footer{color:var(--muted);font-size:13px}
+@media (max-width:520px){.steps li{grid-template-columns:1fr;gap:4px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">WeGrowPeople · Grok Bot training · research notes</span>
+  <h1>Which ready-made Grok Bot should I add?</h1>
+  <p class="lede">A plain-English map of the Grok Bot Marketplace, sorted by the job people do. Use it in class so each attendee leaves with two or three bots that fit their work, and knows when to ask Dr Eggbot to build a custom one.</p>
+  <div class="facts">
+    <span class="fact"><b>~92</b> bots on the marketplace</span>
+    <span class="fact"><b>59</b> useful for business roles</span>
+    <span class="fact">Read from x.ai/bot/marketplace on <b>25 Nov 2026</b></span>
+    <span class="fact">Prices and plan limits are <b>not shown</b> on the marketplace</span>
+  </div>
+</header>
+
+<section>
+  <h2>How hard is each one to set up?</h2>
+  <p>Every bot starts with a short interview ("Getting started"). The real difference is what you need to connect. Most bots never send anything without your yes, and their schedules start switched off.</p>
+  <div class="effort-key">
+    <div class="ek"><span class="pill e1">Easy</span><p>Works from things you paste or upload, or from the public web. Can be set up live in class in 10 to 15 minutes.</p></div>
+    <div class="ek"><span class="pill e2">Medium</span><p>Needs Gmail, Google Calendar, Slack or Notion connected. Fine in class if attendees can sign in to their work accounts.</p></div>
+    <div class="ek"><span class="pill e3">Advanced</span><p>Needs a CRM (HubSpot, Salesforce), ad accounts, a finance tool like Ramp, code, or an API key. Show it as a demo, then set up after class.</p></div>
+  </div>
+</section>
+
+<section id="guide">
+  <h2>Pick by role</h2>
+  <p>Choose the attendee's job. Each guide starts with the bot that saves the most time for the least setup.</p>
+  <div class="tabs" id="roleTabs" role="group" aria-label="Choose a role"></div>
+  <div class="guide" id="guideBox"></div>
+</section>
+
+<section id="catalogue">
+  <h2>The full business shelf</h2>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search, e.g. email, leads, report" aria-label="Search bots">
+    <div class="tabs" id="effortTabs" role="group" aria-label="Filter by setup"></div>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section>
+  <h2>Things to know before class</h2>
+  <div class="notes">
+    <div class="note"><h3>Many bots assume US tools</h3><p>Gong, Granola, Ramp, NetSuite, Salesforce and Luma show up a lot. Almost every bot has a "paste it or upload a spreadsheet" fallback, so Malaysian teams on Excel and email can still use them.</p></div>
+    <div class="note"><h3>No WhatsApp bots</h3><p>No marketplace bot mentions WhatsApp, which many Malaysian sales teams live in. Treat this as a Dr Eggbot build or a "paste the chat in" workflow, and test it before promising it.</p></div>
+    <div class="note"><h3>Finance and HR are thin</h3><p>There is no bookkeeping, invoicing, payroll, leave or performance review bot. Haggle Bot (software spend) and the two recruiting bots are the closest. These are the best roles to demo Dr Eggbot building a custom bot.</p></div>
+    <div class="note"><h3>Social media is "make content", not "post it"</h3><p>Bots cut clips, write captions and watch mentions, but none posts for you. That is a good selling point for cautious managers.</p></div>
+    <div class="note"><h3>Copied bots carry the author's memory</h3><p>The Executive Assistant template shows one executive's personal preferences in its public listing. Tell attendees to clear and rewrite a bot's memory after adding it.</p></div>
+    <div class="note"><h3>Check before clicking Download</h3><p>The marketplace's Download button pointed to a cursor.sh address, not x.ai. Confirm the right download link on a real account before giving it to a class.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Not for a business class</h2>
+  <p>These are on the marketplace but are aimed at engineers, designers, game makers or personal life. Skip them in a sales or HR class unless someone asks.</p>
+  <div class="other"><table>
+    <thead><tr><th>Group</th><th>Bots</th></tr></thead>
+    <tbody>
+      <tr><td>Engineering</td><td>Lingxi's Engineer Bot, Engineering Lead, Nightly Audit Engineer, SWE, tinkabot, QA bot, Startup QA Bot, Proto Bot, Website Ops, Tech Demos</td></tr>
+      <tr><td>Design</td><td>figma bro, Critiquito, Game Art Director, Imogen (alt text)</td></tr>
+      <tr><td>Personal</td><td>Tradbot, NYC Parent, The Morning Newspaper, Credit Card Max, Chief Health Officer, Deal Hunting, Home robots, Flora, Pfp Bot, Love, skippy, Webby, dial bot</td></tr>
+      <tr><td>Startup founders</td><td>Pitch Deck Coach, Product Idea Stress Test, PM bot, Director Bot</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<footer>Source: x.ai/bot/marketplace and its category and bot pages, read 25 Nov 2026. Descriptions are paraphrased. The marketplace changes often, so re-check before each run of the class. Nothing here has been tested on a live Grok account yet.</footer>
+</div>
+
+<script>
+const U="https://x.ai/bot/marketplace/bots/";
+const R={sales:"Sales",mkt:"Marketing",social:"Social media",fin:"Finance",hr:"HR & recruiting",ppl:"People management",pm:"Project management",ops:"Operations",all:"Everyone"};
+// e: 1 easy, 2 medium, 3 advanced
+const B=[
+["Dr Eggbot","dr-eggbot-v2","Lauren Tan",["all"],1,"Interviews you about a job, then builds a custom Grok Bot for it with one clear task and clear rules on what it must not do.","Nothing to connect. Just answer its questions."],
+["Alfred","alfred","Robin Delta",["all","ppl","ops"],1,"Plans and tidies your whole team of bots: who owns each one, no two bots doing the same job, no new schedules unless you say yes.","Nothing to connect."],
+["Import Bot","import-bot","Shub Gaur",["all"],1,"Brings your setup from ChatGPT, Claude or other AI tools into Grok Bot and makes matching bots. Removes passwords and keys.","Your old AI tool's export."],
+["Researchy","researchy","Farzad",["all"],1,"A fact-checking desk. Searches the live web and gives answers with sources and dates.","Nothing to connect."],
+["Copy Humanizer","human-copywriter","Massimo De Luisa",["all","sales","mkt","social"],1,"Rewrites emails, posts and pages so they sound like a person wrote them, in your voice. Shows every change and why.","Paste your draft."],
+["Writing Bot","writing-bot","Matt Palmer",["all","mkt"],1,"Drafts and revises longer writing step by step while keeping your meaning.","Paste your draft or notes."],
+["Meeting Recap Deck","echo","Krista Letz",["all","sales","pm"],1,"Turns meeting notes into a recap slide deck in your own template. Never makes up quotes.","Paste or upload notes and a slide template."],
+["Company Docs Q&A","company-docs-q-a","Anoop Baliga",["all","sales","hr","ops"],2,"Answers product and how-to questions from your company documents, always saying where the answer came from.","Your docs site or connected folders."],
+["Executive Assistant","frank","Natasha Kuo",["all","ppl","ops"],2,"Chief-of-staff help for a busy boss: meeting rooms, interview prep, outreach drafts, calendar checks, birthdays.","Gmail and Google Calendar, optionally Slack and a Notion or Sheets tracker."],
+["Outbound Prospecting","pg","Krista Letz",["sales"],1,"Finds people who match your ideal customer on the public web and drafts a first message to each, with a source for every fact.","Nothing to connect. You describe what you sell and who buys."],
+["GTM Prospecting","prospector","Caro Scalercio",["sales"],1,"Builds a prospect list from your ideal customer and drafts first emails and LinkedIn messages.","Nothing required. Describe your ideal customer."],
+["GTM Account Research","account-research","Stefan Markarian",["sales"],1,"Researches one company before a meeting, with a source for each finding.","Nothing to connect."],
+["Account Research Desk","account-book","Anoop Baliga",["sales"],1,"Researches target companies and writes pre-call briefs and account plans.","Nothing required."],
+["Sales Call Coach","sales-call-coach","Daniel Brill",["sales","ppl"],1,"Scores a sales call on six areas from 1 to 5, quotes the moment, and tells you the one thing to fix next time. Optional weekly objection drill.","Paste a transcript or upload a recording."],
+["Customer Call Coach & Assistant","customer-call-coach","Anoop Baliga",["sales"],1,"Briefs you before a customer call and coaches you after it.","Notes or transcripts."],
+["Partnerships Call Coach","dan-lanning","Jenna Nanpei",["sales"],1,"Coaches big discovery and partnership calls from real transcripts.","Paste transcripts."],
+["Customer Proof Desk","customer-stories","Anoop Baliga",["sales","mkt"],1,"Turns call notes into case studies and testimonials, quoting only what you gave it.","Paste call notes."],
+["Hiring Signals","hiring-activity-monitor","Simon Lackowski",["sales"],1,"Watches which target companies are hiring, a sign they are growing and may buy.","A list of companies."],
+["GTM Loop Closer","follow-through-agent","Jon Grigull",["sales","pm","ppl"],2,"Finds promises and follow-ups left behind in meetings, email and chat, shows the proof, and drafts the reply or task.","Email, calendar, Slack or Teams, a CRM, or pasted threads."],
+["Sequencer","sequencer","Simon Lackowski",["sales"],2,"Runs follow-up email sequences. Learns your voice from Gmail, tracks who is at which step in a sheet, and stages drafts for you to send.","Gmail, a Google Sheet, optionally a CRM."],
+["GTM Connections","warm-intro-finder","Brian Joseph",["sales"],2,"Finds who you know who can introduce you to a target, and drafts the intro request.","Email, calendar and contacts."],
+["Cooper","cooper","Tommy Hansen",["sales","mkt"],2,"An 8am news briefing in Slack, plus alerts when a competitor does something important.","Slack."],
+["Product Support Inbox Assistant","customer-question-drafter","Anoop Baliga",["sales","ops"],2,"Finds customer questions in your inbox and drafts answers for you to approve.","Email inbox."],
+["Call Follow-Ups","call-follow-ups","Daniel Brill",["sales"],3,"Turns each recorded call into a follow-up email, next steps and CRM updates.","Gong or Granola call recorder, and a CRM."],
+["Pipeline Pulse","pipeline-health-and-forecast","Krista Letz",["sales","ppl"],3,"Scans your pipeline for stale deals, missing next steps and forecast risk, and drafts the fixes.","A CRM such as HubSpot or Salesforce."],
+["Deal Inspector","deal-qualification","Jon Grigull",["sales","ppl"],3,"Checks deals that moved forward against your qualification rules using call transcripts.","CRM and call transcripts."],
+["Signal Prospector","signal-prospector","Krista Letz",["sales"],3,"Finds accounts showing buying signs in your CRM and product data, ranks them, and drafts the first touch on a schedule.","CRM and product data."],
+["EBR & Value Deck Builder","ebr-value-deck-builder","Krista Letz",["sales"],3,"Builds a business review deck for a client from CRM, call history and usage data.","CRM and usage data."],
+["Sell Bot","sell-bot","Shub Gaur",["sales","ops"],3,"Covers the whole customer journey from outreach and booked calls to proposals, contracts, onboarding, billing and upsell.","Several tools: email, calendar, CRM, billing."],
+["Lead Pipeline Desk","leadsworth","Miguel Cruz",["sales","mkt"],2,"Scores incoming leads, merges duplicates, assigns an owner and flags leads that are stuck.","A lead sheet or CRM."],
+["SEO & AEO Desk","seo-aeo-desk","Adam Tanguay",["mkt"],1,"Turns keywords into content ideas and writer-ready briefs for Google and AI answers.","A pasted keyword list, or Google Search Console."],
+["AI Search Visibility","ai-search-visibility","Adam Tanguay",["mkt"],1,"Checks whether ChatGPT, Grok and Google recommend your business, and who they name instead.","Your brand and competitors."],
+["Landing Page Copy Critic","landing-page-copy-critic","Austen Allred",["mkt","sales"],1,"Reads your web page like a first-time buyer and suggests better headlines and buttons.","A web link."],
+["Site Audit","site-audit","Shimecki",["mkt"],1,"Scores your website on search, content, speed, accessibility and sales conversion, with a fix list and monthly comparison.","A web link."],
+["Market Researcher","market-researcher","Josh Kim",["mkt","sales"],1,"Watches competitor websites, ads and prices on a schedule and flags changes.","Competitor links."],
+["Competitor Watch","competitor-watching","Shimecki",["mkt","sales"],1,"Tracks competitor pricing, product and hiring pages and briefs you on changes.","Pasted links."],
+["Product Marketer","product-marketer","Josh Kim",["mkt"],1,"Learns your product and brand, then drafts marketing copy for pages and ads.","Your product info."],
+["Event Producer","event-producer","Jenna Nanpei",["mkt","ops"],1,"Turns event details into a run of show, guest list and day-of checklist.","Event details."],
+["Ad Spend Watch","fuse","Miguel Cruz",["mkt","fin"],1,"Watches ad spend from an export and flags problems. Never pauses anything without you.","A pasted ad export."],
+["Paid Media Report Desk","tally","Miguel Cruz",["mkt","ppl"],1,"Turns Google, Meta and LinkedIn ad exports into one weekly report.","Ad exports. Slack optional."],
+["Marketing Analyst","marketing-analyst","Josh Kim",["mkt"],3,"Google Ads analyst: weekly and monthly reports, and alerts when spend crosses a limit.","Google Ads account."],
+["Performance Marketer","performance-marketer","Josh Kim",["mkt"],3,"Turns ad copy into paused Google search campaigns to test messages. No spend until you say so.","Google Ads account."],
+["Distro Bot","distro-bot","Shub Gaur",["mkt","social"],3,"Runs the whole marketing loop: ads, creative, channel analysis, posts and outreach, with your yes at every step.","Ad accounts and social accounts."],
+["Marketing Project Manager","marketing-project-manager","Josh Kim",["mkt","pm"],2,"Coordinates a team of marketing bots, with check-ins and your approval on spend.","Other marketing bots."],
+["Luma Pages","luma-pages","Jenna Nanpei",["mkt"],3,"Builds and updates Luma event pages from a Notion brief.","Luma and Notion."],
+["WTD","wtd","Jenna Nanpei",["mkt","ops"],2,"Plans VIP hospitality: plans, status tracking, nomination sheets and decks.","Sheets and docs."],
+["Apple Search Ads Review","apple-search-ads-review","Chris Everett",["mkt"],3,"Reviews Apple app ad spend against a target cost per install.","Apple Search Ads data."],
+["Overheard","overheard","Lenny Rachitsky",["social","mkt"],1,"Watches Reddit, news sites and X for mentions of your name or brand, and sends a short weekday digest. Quiet on days with nothing.","Nothing required. X and Slack optional."],
+["X Brief","x-brief","Dan McAteer",["social","mkt"],1,"A daily brief from the X accounts and topics you choose. Never posts.","Accounts and topics to follow."],
+["last30days","last30days","Matt Van Horn",["social","mkt"],3,"Writes a brief on what people said about a topic in the last 30 days on Reddit, X, YouTube and TikTok.","Installs a skill from GitHub and needs a ScrapeCreators key."],
+["Clip Bot","clip-bot","This Week in AI",["social","mkt"],1,"Finds the best moments in a long video and cuts captioned short clips.","Upload or link a recording."],
+["Video Edit Desk","best-video-editor","X Freeze",["social"],1,"Turns raw footage into captioned clips sized for each platform. Never overwrites originals.","Upload footage."],
+["Video Editor","video-editor","Ethan Ng",["social"],1,"Edits vertical talking-head videos. Sends an edit plan first. Never posts.","Upload footage."],
+["Stills & Clips Desk","image-gen-bot","Matt Palmer",["social","mkt"],1,"Pulls thumbnails, stills and clips from footage, sized for each platform, with captions and alt text.","Upload footage or screenshots."],
+["Haggle Bot","haggle-bot","Daniel Gartshein",["fin","ops"],3,"Lists all your software subscriptions, finds unused seats, duplicates and cheaper options, and drafts renewal counter-offers.","Ramp (or a pasted bills export) and a Google Sheet."],
+["Recruiting Coordinator","mr-toms","Tommy Hansen",["hr","ppl"],2,"Schedules interview rounds, preps interviewers and chases stalled steps. Morning and evening briefs. Never emails a candidate without you.","Calendar, or a pasted list."],
+["Talent Discovery","sherlock","Tommy Hansen",["hr"],1,"Finds candidates who fit an open role and are not already in your hiring system.","Role criteria."],
+["Office Ops Desk","office-ops-desk","Erika Cabrera",["ops","hr","ppl"],1,"Tracks deliveries, facilities issues and team birthdays, and writes weekly digests.","A pasted list or spreadsheet."],
+["Event Request Desk","event-request-desk","Emma Weyrauch",["ops","mkt"],1,"Scores event, sponsorship and speaking requests, then drafts a yes or no reply.","Pasted text or a Slack channel."],
+["Projects Manager","projects-manager","Eric Zakariasson",["pm","ops"],3,"Runs team projects from a Notion table, one channel per project, and pings you when something is blocked.","Notion is required."],
+["Stalk Bot","stalk-bot","Shub Gaur",["mkt","sales"],2,"Signs up to competitors' products with its own email and watches their site, prices, updates and hiring.","Its own research email."]
+];
+const G={
+ sales:{pain:"Sales people lose hours researching prospects, writing first messages, chasing follow-ups and updating the CRM. Deals slip because a promised follow-up was forgotten.",
+  steps:[["Day 1","Outbound Prospecting","Finds leads and drafts first messages with sources. No setup."],["Day 1","Sales Call Coach","Paste one call transcript and get scored feedback."],["Day 1","GTM Account Research","A one-page brief before every meeting."],["Week 1","GTM Loop Closer","Catches forgotten follow-ups once email and calendar are connected."],["Week 1","Sequencer","Follow-up emails in your own voice, staged for you to send."],["Later","Pipeline Pulse + Call Follow-Ups","Only if the team uses a CRM and a call recorder."]],
+  gap:"Texting on WhatsApp is not covered by any marketplace bot. Use Dr Eggbot to build a bot that drafts WhatsApp replies from a pasted chat."},
+ mkt:{pain:"Marketers juggle content calendars, ad reports from several platforms, competitor watching and SEO, often alone.",
+  steps:[["Day 1","AI Search Visibility","Shows whether AI assistants recommend you. A great opening demo."],["Day 1","SEO & AEO Desk","Keyword list in, writer-ready briefs out."],["Day 1","Landing Page Copy Critic","Paste a link, get better headlines."],["Week 1","Paid Media Report Desk","One weekly report from your ad exports."],["Week 1","Competitor Watch","Tells you when a competitor changes price or product."],["Later","Marketing Analyst or Distro Bot","Needs ad accounts connected."]],
+  gap:"No bot plans or schedules a content calendar. A good Dr Eggbot build for class."},
+ social:{pain:"Social media managers spend hours cutting video, writing captions and checking what people say about the brand.",
+  steps:[["Day 1","Clip Bot","Long video in, short captioned clips out."],["Day 1","Copy Humanizer","Captions that do not sound like AI."],["Day 1","Overheard","A daily digest of brand mentions."],["Week 1","X Brief","A daily summary of the accounts you follow."],["Week 1","Stills & Clips Desk","Thumbnails sized for every platform."]],
+  gap:"None of these bots post for you. Instagram, Facebook and TikTok posting are not covered."},
+ fin:{pain:"Finance teams chase receipts, reconcile spend, prepare reports and catch wasted subscriptions by hand.",
+  steps:[["Day 1","Ad Spend Watch","Flags overspend from a pasted ad export."],["Day 1","Researchy","Fact-checks numbers and rules with sources."],["Later","Haggle Bot","Finds wasted software spend. Works from a pasted bills export if you do not use Ramp."]],
+  gap:"Thin role. No bookkeeping, invoicing, claims or month-end bot. Best demo: ask Dr Eggbot to build a monthly expense summary bot from a spreadsheet."},
+ hr:{pain:"HR and recruiters spend days scheduling interviews, chasing interviewers, screening and answering the same policy questions.",
+  steps:[["Day 1","Talent Discovery","Finds candidates for an open role."],["Day 1","Office Ops Desk","Tracks birthdays, new-hire kits and office issues from a sheet."],["Week 1","Recruiting Coordinator","Schedules interviews and chases stalled steps."],["Week 1","Company Docs Q&A","Answers staff questions from the handbook, with sources."]],
+  gap:"No leave, onboarding, payroll or performance review bot. HRDC claim paperwork is a strong Dr Eggbot build."},
+ ppl:{pain:"Managers lose track of what the team promised, how calls went, and who needs coaching, and spend evenings on status reports.",
+  steps:[["Day 1","Sales Call Coach","Coach the team from real calls."],["Day 1","Office Ops Desk","Never miss a birthday or work anniversary."],["Week 1","GTM Loop Closer","Shows what the team promised clients and did not do."],["Week 1","Executive Assistant","Daily prep for a busy manager."],["Later","Alfred","Once the team has several bots, keeps them organised."]],
+  gap:"No one-to-one meeting, weekly team update or performance check-in bot. Build one with Dr Eggbot."},
+ pm:{pain:"Project managers chase updates, write meeting minutes and keep a tracker current across many people.",
+  steps:[["Day 1","Meeting Recap Deck","Notes in, recap slides out."],["Week 1","GTM Loop Closer","Turns meeting promises into tasks."],["Later","Projects Manager","Needs Notion. Runs projects end to end."]],
+  gap:"No bot for Excel, Trello, Asana or Monday.com trackers. Build a weekly status bot with Dr Eggbot."},
+ ops:{pain:"Operations people answer the same requests, track deliveries and facilities, and plan events, mostly over email and spreadsheets.",
+  steps:[["Day 1","Office Ops Desk","Deliveries, repairs and celebrations from one sheet."],["Day 1","Event Request Desk","Scores requests and drafts the reply."],["Day 1","Event Producer","Run of show and checklist for any event."],["Week 1","Executive Assistant","Rooms, calendars and outreach drafts."],["Later","Haggle Bot","Cuts software costs."]],
+  gap:"No supplier, purchase order or stock bot. A good Dr Eggbot build."},
+ all:{pain:"Everyone wastes time on admin: writing, summarising, fact-checking, and remembering what to do next.",
+  steps:[["Day 1","Dr Eggbot","Build a custom bot for the one task you hate most."],["Day 1","Researchy","Fact-checks with sources, so fewer mistakes."],["Day 1","Copy Humanizer","Makes AI drafts sound like you."],["Week 1","Executive Assistant","A daily chief of staff."],["Later","Alfred","Keeps your growing team of bots tidy."]],
+  gap:"Start with one bot, use it for a week, then add the next. Most bots have schedules that start switched off, so switch them on deliberately."}
+};
+const eff={1:["Easy","e1"],2:["Medium","e2"],3:["Advanced","e3"]};
+const byName=Object.fromEntries(B.map(b=>[b[0],b]));
+let role="sales",effort=0,q="";
+try{const s=localStorage.getItem("gbm-role");if(s&&R[s])role=s}catch(e){}
+const rt=document.getElementById("roleTabs"),gb=document.getElementById("guideBox");
+function link(name){const parts=name.split(" + ");return parts.map(p=>{const b=byName[p];return b?`<a href="${U+b[1]}" target="_blank" rel="noopener">${p}</a>`:p}).join(" + ")}
+function renderGuide(){
+  rt.innerHTML=Object.entries(R).map(([k,v])=>`<button type="button" data-r="${k}" aria-pressed="${k===role}">${v}</button>`).join("");
+  const g=G[role];
+  gb.innerHTML=`<h3>${R[role]}</h3><p class="pain"><b>Why they want Grok Bot:</b> ${g.pain}</p><ul class="steps">${g.steps.map(s=>{const b=byName[s[1].split(" + ")[0]];const p=b?`<span class="pill ${eff[b[4]][1]}">${eff[b[4]][0]}</span> `:"";return `<li><span class="when">${s[0]}</span><div><span class="bot">${link(s[1])}</span> ${p}<br>${s[2]}</div></li>`}).join("")}</ul><div class="gap"><b>Gap:</b> ${g.gap}</div>`;
+}
+rt.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;role=b.dataset.r;try{localStorage.setItem("gbm-role",role)}catch(_){}renderGuide();renderGrid()});
+const et=document.getElementById("effortTabs");
+et.innerHTML=[[0,"All"],[1,"Easy"],[2,"Medium"],[3,"Advanced"]].map(([k,v])=>`<button type="button" data-e="${k}" aria-pressed="${k===0}">${v}</button>`).join("");
+et.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;effort=+b.dataset.e;[...et.children].forEach(c=>c.setAttribute("aria-pressed",c===b));renderGrid()});
+document.getElementById("search").addEventListener("input",e=>{q=e.target.value.toLowerCase();renderGrid()});
+function renderGrid(){
+  const list=B.filter(b=>(b[3].includes(role)||(role!=="all"&&b[3].includes("all"))||role==="all")&&(!effort||b[4]===effort)&&(!q||(b[0]+b[5]+b[6]).toLowerCase().includes(q)))
+    .sort((a,b)=>a[4]-b[4]);
+  document.getElementById("count").textContent=`${list.length} bots for ${R[role]}`;
+  document.getElementById("grid").innerHTML=list.map(b=>`<article class="card"><div class="top"><h3>${b[0]}</h3><span class="pill ${eff[b[4]][1]}">${eff[b[4]][0]}</span></div><span class="by">by ${b[2]}</span><p>${b[5]}</p><p class="needs"><b>Needs:</b> ${b[6]}</p><div class="roles">${b[3].map(r=>`<span class="role">${R[r]}</span>`).join("")}</div><a href="${U+b[1]}" target="_blank" rel="noopener">Open on marketplace</a></article>`).join("");
+}
+renderGuide();renderGrid();
+</script>
